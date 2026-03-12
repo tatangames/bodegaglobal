@@ -16,9 +16,12 @@ return [
     */
 
     'defaults' => [
-        'guard' => env('AUTH_GUARD', 'web'),
-        'passwords' => env('AUTH_PASSWORD_BROKER', 'users'),
+        // Puedes dejar 'web' si quieres, pero pongo 'admin' para que ese sea el guard por defecto.
+        'guard' => 'admin',
+        'passwords' => 'admins',
     ],
+
+
 
     /*
     |--------------------------------------------------------------------------
@@ -38,9 +41,16 @@ return [
     */
 
     'guards' => [
+        // Mantén 'web' si lo usas en otras partes; aquí lo apunto al mismo provider 'admin'.
         'web' => [
             'driver' => 'session',
-            'provider' => 'users',
+            'provider' => 'admin',
+        ],
+
+        // ✅ Guard que faltaba
+        'admin' => [
+            'driver' => 'session',
+            'provider' => 'admin',
         ],
     ],
 
@@ -62,15 +72,11 @@ return [
     */
 
     'providers' => [
-        'users' => [
+        'admin' => [
             'driver' => 'eloquent',
-            'model' => env('AUTH_MODEL', User::class),
+            'model' => App\Models\Administrador::class,
         ],
-
-        // 'users' => [
-        //     'driver' => 'database',
-        //     'table' => 'users',
-        // ],
+        // Si más adelante usas un modelo User, lo agregas aquí como 'users'
     ],
 
     /*
