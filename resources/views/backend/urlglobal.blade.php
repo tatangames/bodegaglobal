@@ -1,4 +1,4 @@
-<!-- URL GLOBAL PETICIONES POST          /bodegaglobal.com       -->
+<!-- URL GLOBAL PETICIONES POST          /xxx.com       -->
 <script type="text/javascript">
     var urlAdmin = "";
 </script>
